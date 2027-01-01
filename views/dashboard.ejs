@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudentHub</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include("partials/navbar", { activePage: "dashboard" }) %>
+
+    <main class="container">
+        <div class="page-heading">
+            <h1>Dashboard</h1>
+            <p>Overview of student enrollment and fee status.</p>
+        </div>
+
+        <%
+            let paidCount = 0;
+            let pendingCount = 0;
+            for (let i = 0; i < student.length; i++) {
+                if (student[i].feesPaid) paidCount++;
+                else pendingCount++;
+            }
+        %>
+
+        <section class="stats-grid" aria-label="Student statistics">
+            <article class="stat-card primary">
+                <span class="stat-label">Total students</span>
+                <strong class="stat-value"><%= student.length %></strong>
+            </article>
+            <article class="stat-card success">
+                <span class="stat-label">Fees paid</span>
+                <strong class="stat-value"><%= paidCount %></strong>
+            </article>
+            <article class="stat-card warning">
+                <span class="stat-label">Fees pending</span>
+                <strong class="stat-value"><%= pendingCount %></strong>
+            </article>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= s.name %> | StudentHub</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include("partials/navbar", { activePage: "students" }) %>
+
+    <main class="container">
+        <div class="page-heading">
+            <h1>Student Details</h1>
+            <p>Complete profile for <%= s.name %>.</p>
+        </div>
+
+        <section class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span>Student ID</span><strong>#<%= s.id %></strong></div>
+                <div class="detail-item"><span>Name</span><strong><%= s.name %></strong></div>
+                <div class="detail-item"><span>Course</span><strong><%= s.course %></strong></div>
+                <div class="detail-item"><span>Age</span><strong><%= s.age %> years</strong></div>
+                <div class="detail-item"><span>Marks</span><strong><%= s.marks %>%</strong></div>
+                <div class="detail-item">
+                    <span>Performance</span>
+                    <% if (s.marks >= 80) { %>
+                        <strong>Excellent</strong>
+                    <% } else if (s.marks >= 50) { %>
+                        <strong>Average</strong>
+                    <% } else { %>
+                        <strong>Needs Improvement</strong>
+                    <% } %>
+                </div>
+                <div class="detail-item">
+                    <span>Fees Status</span>
+                    <% if (s.feesPaid) { %>
+                        <strong class="badge paid">Paid</strong>
+                    <% } else { %>
+                        <strong class="badge pending">Pending</strong>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="button" href="/students">&larr; Back to All Students</a>
+            </div>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

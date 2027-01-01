@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | StudentHub</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include("partials/navbar", { activePage: "students" }) %>
+
+    <main class="container">
+        <div class="page-heading">
+            <h1>Student Directory</h1>
+            <p><%= student.length %> students currently enrolled.</p>
+        </div>
+
+        <section class="table-card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Age</th>
+                            <th>Marks</th>
+                            <th>Performance</th>
+                            <th>Fees Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% student.forEach(s => { %>
+                            <tr>
+                                <td>#<%= s.id %></td>
+                                <td><a class="student-link" href="/students/<%= s.id %>"><%= s.name %></a></td>
+                                <td><%= s.course %></td>
+                                <td><%= s.age %></td>
+                                <td><strong><%= s.marks %>%</strong></td>
+                                <td>
+                                    <% if (s.marks >= 80) { %>
+                                        <span class="badge excellent">Excellent</span>
+                                    <% } else if (s.marks >= 50) { %>
+                                        <span class="badge average">Average</span>
+                                    <% } else { %>
+                                        <span class="badge needs-improvement">Needs Improvement</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (s.feesPaid) { %>
+                                        <span class="badge paid">Paid</span>
+                                    <% } else { %>
+                                        <span class="badge pending">Pending</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>
