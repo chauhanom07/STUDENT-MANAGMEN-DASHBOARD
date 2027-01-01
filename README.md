@@ -1,3 +1,4 @@
+<img width="1911" height="908" alt="Screenshot 2027-01-01 193505" src="https://github.com/user-attachments/assets/040f8f17-a100-4786-b39d-9d75e41a3f80" />
 # Student Management Dashboard
 
 A responsive Express.js and EJS student management dashboard for viewing student enrollment, fee status, academic marks, and individual student profiles.
