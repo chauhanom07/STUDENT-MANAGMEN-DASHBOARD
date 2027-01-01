@@ -8,7 +8,8 @@ A responsive Express.js and EJS student management dashboard for viewing student
 - Dashboard with total student, paid fee, and pending fee statistics
 - Responsive student directory with course, age, marks, performance, and fee details
 - Individual student profile pages
-- Performance and fee status badges![Uploading Screenshot 2027-01-01 194058.png…]()
+- Performance and fee status badges<img width="1910" height="912" alt="Screenshot 2027-01-01 194058" src="https://github.com/user-attachments/assets/095abcc5-a995-4424-a6c1-d88347cf9ad4" />
+
 
 - Shared navigation and footer across all pages
 - Responsive layout for desktop, tablet, and mobile devices
